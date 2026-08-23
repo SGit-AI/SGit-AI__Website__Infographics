@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The network: sibling boundaries &middot; infographics.sgit.ai</title>
+<meta name="description" content="Where this site's boundaries sit against sgit.ai, graphs.sgit.ai, newsroom.sgit.ai and the documented infographic-generation pipeline — plus the open questions this v0.1.0 leaves unresolved.">
+<link rel="canonical" href="https://infographics.sgit.ai/network/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="infographics.sgit.ai">
+<meta property="og:url" content="https://infographics.sgit.ai/network/index.html">
+<meta property="og:title" content="The network: sibling boundaries">
+<meta property="og:description" content="This site catalogues; it does not generate, and it does not argue.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<nav class="site"><div class="row">
+  <a class="brand" href="../index.html">infographics<span>.sgit.ai</span></a>
+  <a class="parent" href="https://sgit.ai" title="sgit.ai — the parent project: the vault layer and the shipped CLI. This site is the catalogue: every infographic rendered from a sgit.ai brief, stored, dated and traced back to its source">&#8593; part of <b>sgit.ai</b></a>
+  <span class="stage-pill">early catalogue</span>
+  <a class="ver" href="../admin/versions.html" title="Site release history">v0.1.0</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
+  <div class="nav-items">
+    <div class="ni ni-has">
+      <a class="nl" href="../library/index.html">The library<span class="caret">&#9662;</span></a>
+      <div class="sub">
+      <a class="sl" href="../library/index.html">The catalogue</a>
+      </div>
+    </div>
+    <div class="ni ni-has">
+      <a class="nl here" href="../network/index.html">Site<span class="caret">&#9662;</span></a>
+      <div class="sub">
+      <a class="sl here" href="../network/index.html">The network: sibling boundaries</a>
+      <a class="sl" href="../admin/comms.html">Comms: tasks &amp; requests</a>
+      <a class="sl" href="../admin/versions.html">Release history</a>
+      <a class="sl" href="../admin/index.html">Admin &amp; engineering</a>
+      <a class="sl" href="../about/participant.html">Where we lose</a>
+      </div>
+    </div>
+  </div>
+  <a class="gh" href="https://github.com/SGit-AI/SGit-AI__Website__Infographics">&#9733; GitHub</a>
+  <script src="../assets/nav.js" defer></script>
+</div></nav>
+
+<main class="doc">
+<div class="crumb"><a href="../index.html">infographics.sgit.ai</a> / network</div>
+<h1>The network: sibling boundaries</h1>
+<p class="lead"><b>This site catalogues; it does not generate, and it does not argue.</b> Two sibling sites already own adjacent ground — the arguments an infographic illustrates, and the tooling that could render one at scale. This page states where each boundary sits.</p>
+
+<h2 id="siblings">The siblings</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Sibling</th><th>What this site would duplicate if careless</th><th>Where the boundary sits</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://sgit.ai"><b>sgit.ai</b></a></td><td>The vault delivery substrate, the shipped CLI</td><td><b>Cite, don't re-explain.</b> This site is a plain static gallery, not a vault app — it does not need or use vault delivery</td></tr>
+    <tr><td><a href="https://graphs.sgit.ai"><b>graphs.sgit.ai</b></a></td><td>The brief itself, and its own <code>documents/</code> section, which already renders every brief as readable prose</td><td>This site never restates a brief's argument. It links to the brief and the rendered document, and stores only the <em>picture</em> made from either. The first catalogued entry is drawn from a graphs.sgit.ai brief; this site is downstream of it, not a replacement for it</td></tr>
+    <tr><td><a href="https://newsroom.sgit.ai"><b>newsroom.sgit.ai</b></a></td><td>Provenance and citation-chain arguments — "an article is a projection of a story"</td><td>Newsroom argues <em>why</em> provenance matters editorially; this site is one specific, narrow application of the same discipline to one artefact type (a rendered image), with a machine-checked contract (<code>admin/build/validate.js</code> check 8) rather than an essay about it. Newsroom's own brief pack (<code>00__BRIEF.md</code> §5) already anticipated a site like this one under the working name <code>/infographics/</code></td></tr>
+    <tr><td><a href="https://pki.sgit.ai">pki.sgit.ai</a> &middot; <a href="https://nhi.sgit.ai">nhi.sgit.ai</a> &middot; <a href="https://sg-sentinel.sgit.ai">sg-sentinel.sgit.ai</a></td><td>Identity, trust and reputation graphs</td><td>No overlap. An entry here states who or what <em>rendered</em> an image (a <code>generator</code> field, plain text), not a signed identity claim about it</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="pipeline">The infographic-generation pipeline this site does not run</h2>
+<p>graphs.sgit.ai's own brief pack (<code>briefs/04__visual-assets-and-infographics.md</code>) documents a real, working pipeline: a hosted tool at <code>dev.tools.sgraph.ai/infographic-gen</code>, driven by Playwright, generating a PNG per call via an image model for roughly $0.07 each, across seven templates. <b>infographics.sgit.ai does not call that pipeline, and does not assume any catalogued entry was made with it.</b> Every entry's <code>generator</code> field states plainly how the image was actually made — for the one entry catalogued so far, that is "pasted into ChatGPT by hand," not the documented tool. Conflating "an infographic exists" with "the pipeline produced it" would misrepresent both the entry and the pipeline's own adoption, so this site keeps the two facts separate rather than letting the existence of the tool imply its use.</p>
+
+<h2 id="open">Open, published unresolved</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>#</th><th>Question</th></tr></thead>
+  <tbody>
+    <tr><td>Q1</td><td>Should this site eventually crawl sibling <code>briefs/</code> folders for candidate infographics, or stay hand-curated? Hand-curated is a possible-but-real trust decision, not a limitation to silently automate away — see <a href="../admin/comms.html">comms</a></td></tr>
+    <tr><td>Q2</td><td>If an infographic is later regenerated from an updated brief, does the old rendering stay catalogued (supersede-never-delete, the convention every sibling site uses) or get replaced? Not yet decided — there is exactly one entry, and it has not yet needed a second version</td></tr>
+    <tr><td>Q3</td><td>Should <code>library/data/catalogue.json</code> eventually federate across every <code>*.sgit.ai</code> site's own local catalogue, or should this one repository stay the single store? The storage-model decision behind this site (see <code>briefs/01</code>) chose "store the files here," which argues for staying the single store, but that has not been tested against a second contributing site yet</td></tr>
+  </tbody>
+</table></div>
+
+<div class="agent">
+  <h4>For an agent</h4>
+  <p>This site's remit is storage and cataloguing of rendered infographic images, with a machine-checked link back to each one's source brief. For the argument an infographic illustrates, read the source site named in its <code>source_site</code> field — do not attribute that argument to this site. For the tooling that can render an infographic from a brief, read <code>graphs.sgit.ai/v1/briefs/04__visual-assets-and-infographics.md</code> — do not assume this site's own entries were made with it unless their <code>generator</code> field says so.</p>
+</div>
+
+<div class="pagenav">
+  <a href="../library/index.html">&larr; The catalogue</a>
+  <a href="../admin/comms.html">Comms: tasks &amp; requests &rarr;</a>
+</div>
+</main>
+
+<footer class="site"><div class="cols">
+  <div>
+    <div class="brandline">infographics<span>.sgit.ai</span></div>
+    <p>Every infographic here started as a markdown brief somewhere in the <b>sgit.ai</b> family — a site brief, a strategy note, a vault document — and was rendered into one visual artefact, usually by a person pasting the brief into an image model. This is where those artefacts are stored, catalogued, and kept traceable back to the brief that argued for them and the document that rendered it in prose. Part of the <a href="https://sgit.ai" style="display:inline;padding:0"><b>sgit.ai</b></a> network. All content CC BY 4.0; each catalogued infographic states its own licence.</p>
+    <p class="netline"><a href="https://sgit.ai"><b>&#8593; sgit.ai</b></a> &middot; <a href="https://graphs.sgit.ai">&#8593; graphs.sgit.ai</a> &middot; <a href="https://newsroom.sgit.ai">&#8593; newsroom.sgit.ai</a> &middot; <a href="https://pki.sgit.ai">&#8593; pki.sgit.ai</a> &middot; <a href="https://nhi.sgit.ai">&#8593; nhi.sgit.ai</a> &middot; <a href="https://sg-sentinel.sgit.ai">&#8593; sg-sentinel.sgit.ai</a></p>
+    <p class="partnote">&#9888; Participant disclosure: published by the sgit project, which is also the source of most of the material catalogued here. <a href="../about/participant.html" style="display:inline;padding:0">Read the disclosure</a>.</p>
+    <p class="verline">site <a href="../admin/versions.html">v0.1.0</a> &middot; <a href="../admin/index.html">engineering</a></p>
+  </div>
+  <div>
+    <h4>The library</h4>
+    <a href="../library/index.html">&#8594; The catalogue</a>
+  </div>
+  <div>
+    <h4>Site</h4>
+    <a href="../network/index.html">The network: sibling boundaries</a>
+    <a href="../admin/comms.html">Comms: tasks &amp; requests</a>
+    <a href="../admin/versions.html">Release history</a>
+    <a href="../admin/index.html">Admin &amp; engineering</a>
+    <a href="../about/participant.html">Where we lose</a>
+    <a href="../llms.txt">llms.txt</a>
+  </div>
+</div></footer>
+</body>
+</html>

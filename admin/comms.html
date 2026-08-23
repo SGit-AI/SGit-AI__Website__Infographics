@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comms: tasks &amp; requests &middot; infographics.sgit.ai</title>
+<meta name="description" content="Open requests and standing tasks for this site, published rather than tracked privately — starting with the one entry that has no stored image yet.">
+<link rel="canonical" href="https://infographics.sgit.ai/admin/comms.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="infographics.sgit.ai">
+<meta property="og:url" content="https://infographics.sgit.ai/admin/comms.html">
+<meta property="og:title" content="Comms: tasks &amp; requests">
+<meta property="og:description" content="Open requests and standing tasks for this site, in public.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<nav class="site"><div class="row">
+  <a class="brand" href="../index.html">infographics<span>.sgit.ai</span></a>
+  <a class="parent" href="https://sgit.ai" title="sgit.ai — the parent project: the vault layer and the shipped CLI. This site is the catalogue: every infographic rendered from a sgit.ai brief, stored, dated and traced back to its source">&#8593; part of <b>sgit.ai</b></a>
+  <span class="stage-pill">early catalogue</span>
+  <a class="ver" href="../admin/versions.html" title="Site release history">v0.1.0</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
+  <div class="nav-items">
+    <div class="ni ni-has">
+      <a class="nl" href="../library/index.html">The library<span class="caret">&#9662;</span></a>
+      <div class="sub">
+      <a class="sl" href="../library/index.html">The catalogue</a>
+      </div>
+    </div>
+    <div class="ni ni-has">
+      <a class="nl here" href="../network/index.html">Site<span class="caret">&#9662;</span></a>
+      <div class="sub">
+      <a class="sl" href="../network/index.html">The network: sibling boundaries</a>
+      <a class="sl here" href="../admin/comms.html">Comms: tasks &amp; requests</a>
+      <a class="sl" href="../admin/versions.html">Release history</a>
+      <a class="sl" href="../admin/index.html">Admin &amp; engineering</a>
+      <a class="sl" href="../about/participant.html">Where we lose</a>
+      </div>
+    </div>
+  </div>
+  <a class="gh" href="https://github.com/SGit-AI/SGit-AI__Website__Infographics">&#9733; GitHub</a>
+  <script src="../assets/nav.js" defer></script>
+</div></nav>
+
+<main class="doc">
+<div class="crumb"><a href="../index.html">infographics.sgit.ai</a> / admin / comms</div>
+<h1>Comms: tasks &amp; requests</h1>
+<p class="lead">Following the house convention: what this site needs and does not yet have, stated in public.</p>
+
+<h2 id="needs">Open requests</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>#</th><th>Request</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>N1</td><td>The actual rendered PNG for <a href="../library/what-the-graphs-found/index.html">what-the-graphs-found</a> needs to be supplied and dropped into <code>library/what-the-graphs-found/</code>. The entry's metadata, source trail and detail page are real and catalogued; the image file itself is not stored yet &mdash; <code>status: "awaiting-asset"</code> in its <code>metadata.json</code></td><td><span class="pill p-argued">open</span></td></tr>
+    <tr><td>N2</td><td>Decide whether this site should stay hand-curated (one entry at a time, by request) or eventually pull candidates from sibling <code>briefs/</code> folders automatically. See <a href="../network/index.html#open">network Q1</a></td><td><span class="pill p-argued">open</span></td></tr>
+    <tr><td>N3</td><td>No catalogued entry has yet been rendered by the documented <code>dev.tools.sgraph.ai/infographic-gen</code> pipeline (see <a href="../network/index.html#pipeline">the network page</a>) &mdash; every entry so far was made by hand. Worth trying once, to prove the metadata schema holds for a tool-generated entry too</td><td><span class="pill p-argued">open</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="tasks">Standing tasks</h2>
+<ul>
+  <li><b>T1</b> &mdash; Once a second entry exists, generalise <code>library/&lt;slug&gt;/index.html</code> from a hand-written page into something <code>gen_library.py</code> can also produce, so adding an entry stops requiring a hand-written detail page each time.</li>
+  <li><b>T2</b> &mdash; Add a tag-filter UI to <code>library/index.html</code> (client-side, reading <code>data/catalogue.json</code>) once there are enough entries for filtering to matter.</li>
+  <li><b>T3</b> &mdash; Resolve <a href="../network/index.html#open">network Q2</a>: the supersede-never-delete convention every sibling site uses has not yet been applied here, because no entry has needed a second version.</li>
+</ul>
+
+<div class="pagenav">
+  <a href="index.html">&larr; Admin &amp; engineering</a>
+  <a href="versions.html">Release history &rarr;</a>
+</div>
+</main>
+
+<footer class="site"><div class="cols">
+  <div>
+    <div class="brandline">infographics<span>.sgit.ai</span></div>
+    <p>Every infographic here started as a markdown brief somewhere in the <b>sgit.ai</b> family — a site brief, a strategy note, a vault document — and was rendered into one visual artefact, usually by a person pasting the brief into an image model. This is where those artefacts are stored, catalogued, and kept traceable back to the brief that argued for them and the document that rendered it in prose. Part of the <a href="https://sgit.ai" style="display:inline;padding:0"><b>sgit.ai</b></a> network. All content CC BY 4.0; each catalogued infographic states its own licence.</p>
+    <p class="netline"><a href="https://sgit.ai"><b>&#8593; sgit.ai</b></a> &middot; <a href="https://graphs.sgit.ai">&#8593; graphs.sgit.ai</a> &middot; <a href="https://newsroom.sgit.ai">&#8593; newsroom.sgit.ai</a> &middot; <a href="https://pki.sgit.ai">&#8593; pki.sgit.ai</a> &middot; <a href="https://nhi.sgit.ai">&#8593; nhi.sgit.ai</a> &middot; <a href="https://sg-sentinel.sgit.ai">&#8593; sg-sentinel.sgit.ai</a></p>
+    <p class="partnote">&#9888; Participant disclosure: published by the sgit project, which is also the source of most of the material catalogued here. <a href="../about/participant.html" style="display:inline;padding:0">Read the disclosure</a>.</p>
+    <p class="verline">site <a href="../admin/versions.html">v0.1.0</a> &middot; <a href="../admin/index.html">engineering</a></p>
+  </div>
+  <div>
+    <h4>The library</h4>
+    <a href="../library/index.html">&#8594; The catalogue</a>
+  </div>
+  <div>
+    <h4>Site</h4>
+    <a href="../network/index.html">The network: sibling boundaries</a>
+    <a href="../admin/comms.html">Comms: tasks &amp; requests</a>
+    <a href="../admin/versions.html">Release history</a>
+    <a href="../admin/index.html">Admin &amp; engineering</a>
+    <a href="../about/participant.html">Where we lose</a>
+    <a href="../llms.txt">llms.txt</a>
+  </div>
+</div></footer>
+</body>
+</html>

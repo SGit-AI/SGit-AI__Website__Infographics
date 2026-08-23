@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin &amp; engineering — how this site is built &middot; infographics.sgit.ai</title>
+<meta name="description" content="Hand-written static HTML, one generated chrome definition, a catalogue generator, and a pre-release gate that fails the build on a broken link or an uncatalogued entry.">
+<link rel="canonical" href="https://infographics.sgit.ai/admin/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="infographics.sgit.ai">
+<meta property="og:url" content="https://infographics.sgit.ai/admin/index.html">
+<meta property="og:title" content="How this site is built — validate, tag, deploy">
+<meta property="og:description" content="Every push to dev is a release. The gate runs first; a failure means no tag and no publish.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<nav class="site"><div class="row">
+  <a class="brand" href="../index.html">infographics<span>.sgit.ai</span></a>
+  <a class="parent" href="https://sgit.ai" title="sgit.ai — the parent project: the vault layer and the shipped CLI. This site is the catalogue: every infographic rendered from a sgit.ai brief, stored, dated and traced back to its source">&#8593; part of <b>sgit.ai</b></a>
+  <span class="stage-pill">early catalogue</span>
+  <a class="ver" href="../admin/versions.html" title="Site release history">v0.1.0</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
+  <div class="nav-items">
+    <div class="ni ni-has">
+      <a class="nl" href="../library/index.html">The library<span class="caret">&#9662;</span></a>
+      <div class="sub">
+      <a class="sl" href="../library/index.html">The catalogue</a>
+      </div>
+    </div>
+    <div class="ni ni-has">
+      <a class="nl here" href="../network/index.html">Site<span class="caret">&#9662;</span></a>
+      <div class="sub">
+      <a class="sl" href="../network/index.html">The network: sibling boundaries</a>
+      <a class="sl" href="../admin/comms.html">Comms: tasks &amp; requests</a>
+      <a class="sl" href="../admin/versions.html">Release history</a>
+      <a class="sl here" href="../admin/index.html">Admin &amp; engineering</a>
+      <a class="sl" href="../about/participant.html">Where we lose</a>
+      </div>
+    </div>
+  </div>
+  <a class="gh" href="https://github.com/SGit-AI/SGit-AI__Website__Infographics">&#9733; GitHub</a>
+  <script src="../assets/nav.js" defer></script>
+</div></nav>
+
+<main class="doc">
+<div class="crumb"><a href="../index.html">infographics.sgit.ai</a> / admin</div>
+<h1>How this site is built</h1>
+<p class="lead">Hand-written static HTML, one generated chrome definition, one catalogue generator, and a pre-release gate that has to pass before anything is tagged or published. Same pipeline as every other <code>*.sgit.ai</code> site: <b>validate &rarr; tag &rarr; deploy.</b></p>
+
+<h2 id="pipeline">The pipeline</h2>
+<div class="ladder">
+  <div class="cap"><span class="capnum">1</span>
+    <h3>validate</h3>
+    <p><code>node admin/build/validate.js</code>. Structure, links, version agreement, canonical/CNAME agreement, the agent surface, block balance, the agent-block rule, and <b>the catalogue contract</b>. A failure stops the release: no tag, no publish.</p>
+  </div>
+  <div class="cap"><span class="capnum">2</span>
+    <h3>tag-release</h3>
+    <p>Every push to <code>dev</code> is a release and ends tagged <code>v{release}.{major}.{minor}</code>. The version is owned by <code>admin/build/version.txt</code> and must agree with the release commit's subject.</p>
+  </div>
+  <div class="cap"><span class="capnum">3</span>
+    <h3>deploy</h3>
+    <p>Publishes the tagged commit to GitHub Pages. Never runs when validation failed, never from a pull request.</p>
+  </div>
+</div>
+
+<h2 id="gate">What the gate checks</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>#</th><th>Check</th><th>Why it is here, specifically for this site</th></tr></thead>
+  <tbody>
+    <tr><td>1&ndash;7</td><td>Version agreement, links, canonical, agent surface, key-leak, block balance, agent block</td><td>The shared core, inherited from every sibling site</td></tr>
+    <tr><td>8</td><td><b>The catalogue contract</b> &mdash; every <code>library/&lt;slug&gt;/metadata.json</code> must carry the required fields (source brief, source site, generator, licence, status&hellip;), and a <code>published</code> entry's declared image file must actually exist</td><td>This site's whole reason to exist is that a stored infographic stays traceable to its source. An entry that failed this check would have broken that promise silently</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="chrome">The chrome and the catalogue generator</h2>
+<p>Every page is hand-written static HTML. The nav row and footer columns are defined once in <code>admin/build/chrome.py</code> and rewritten in place across the tree on every run. The gallery grid on <code>library/index.html</code>, the machine-readable <code>library/data/catalogue.json</code>, and the "catalogued so far" list in <code>llms.txt</code> are owned by <code>admin/build/gen_library.py</code>, driven from each entry's <code>metadata.json</code> — never hand-edited.</p>
+<pre class="term"><code>python3 admin/build/gen_library.py  # rebuilds the gallery + catalogue.json from metadata.json
+python3 admin/build/chrome.py       # rewrites nav + footer everywhere, stamps the version
+node    admin/build/validate.js     # the gate</code></pre>
+
+<h2 id="adding">Adding a catalogued infographic</h2>
+<pre class="term"><code>1. mkdir library/&lt;slug&gt;
+2. Drop the image file in, and write library/&lt;slug&gt;/metadata.json
+   (see briefs/01__catalogue-schema-and-storage.md for the required fields)
+3. Write library/&lt;slug&gt;/index.html by hand — a detail page, following the
+   pattern of an existing entry
+4. python3 admin/build/gen_library.py
+5. python3 admin/build/chrome.py
+6. Add the new page to sitemap.xml
+7. node admin/build/validate.js
+8. git commit -am "site vX.Y.Z: ..." &amp;&amp; git push origin dev</code></pre>
+
+<h2 id="release">Making a release</h2>
+<pre class="term"><code>1. bump admin/build/version.txt (vX.Y.Z, exactly once)
+   add a row to admin/versions.html
+   update admin/comms.html
+
+2. python3 admin/build/gen_library.py
+3. python3 admin/build/chrome.py
+4. node admin/build/validate.js
+
+5. git commit -am "site vX.Y.Z: ..." && git push origin dev</code></pre>
+
+<h2 id="tree">The repository</h2>
+<pre class="tree"><code>.github/workflows/deploy-pages.yml   <i>validate → tag → deploy</i>
+admin/build/validate.js              <i>the gate</i>
+admin/build/chrome.py                <i>the single definition of nav and footer</i>
+admin/build/gen_library.py           <i>the catalogue generator</i>
+admin/build/version.txt              <i>the version, owned here</i>
+admin/comms.html                     <i>tasks and requests, in public</i>
+admin/versions.html                  <i>release history</i>
+assets/site.css  assets/nav.js       <i>the sgit.ai design language</i>
+library/&lt;slug&gt;/                     <i>one folder per catalogued infographic</i>
+library/data/catalogue.json          <i>generated machine-readable index</i>
+network/  about/                     <i>sibling boundaries, participant disclosure</i>
+briefs/                              <i>the pack this site was built from</i>
+CNAME  robots.txt  sitemap.xml  llms.txt  index.md
+LICENSE  LICENSES.md                 <i>code Apache 2.0, content CC BY 4.0</i></code></pre>
+
+<div class="pagenav">
+  <a href="../network/index.html">&larr; The network: sibling boundaries</a>
+  <a href="comms.html">Comms: tasks &amp; requests &rarr;</a>
+</div>
+</main>
+
+<footer class="site"><div class="cols">
+  <div>
+    <div class="brandline">infographics<span>.sgit.ai</span></div>
+    <p>Every infographic here started as a markdown brief somewhere in the <b>sgit.ai</b> family — a site brief, a strategy note, a vault document — and was rendered into one visual artefact, usually by a person pasting the brief into an image model. This is where those artefacts are stored, catalogued, and kept traceable back to the brief that argued for them and the document that rendered it in prose. Part of the <a href="https://sgit.ai" style="display:inline;padding:0"><b>sgit.ai</b></a> network. All content CC BY 4.0; each catalogued infographic states its own licence.</p>
+    <p class="netline"><a href="https://sgit.ai"><b>&#8593; sgit.ai</b></a> &middot; <a href="https://graphs.sgit.ai">&#8593; graphs.sgit.ai</a> &middot; <a href="https://newsroom.sgit.ai">&#8593; newsroom.sgit.ai</a> &middot; <a href="https://pki.sgit.ai">&#8593; pki.sgit.ai</a> &middot; <a href="https://nhi.sgit.ai">&#8593; nhi.sgit.ai</a> &middot; <a href="https://sg-sentinel.sgit.ai">&#8593; sg-sentinel.sgit.ai</a></p>
+    <p class="partnote">&#9888; Participant disclosure: published by the sgit project, which is also the source of most of the material catalogued here. <a href="../about/participant.html" style="display:inline;padding:0">Read the disclosure</a>.</p>
+    <p class="verline">site <a href="../admin/versions.html">v0.1.0</a> &middot; <a href="../admin/index.html">engineering</a></p>
+  </div>
+  <div>
+    <h4>The library</h4>
+    <a href="../library/index.html">&#8594; The catalogue</a>
+  </div>
+  <div>
+    <h4>Site</h4>
+    <a href="../network/index.html">The network: sibling boundaries</a>
+    <a href="../admin/comms.html">Comms: tasks &amp; requests</a>
+    <a href="../admin/versions.html">Release history</a>
+    <a href="../admin/index.html">Admin &amp; engineering</a>
+    <a href="../about/participant.html">Where we lose</a>
+    <a href="../llms.txt">llms.txt</a>
+  </div>
+</div></footer>
+</body>
+</html>
